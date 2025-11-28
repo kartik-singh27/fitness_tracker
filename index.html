@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness Tracker Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <h1>Fitness Tracker Dashboard</h1>
+
+  <div class="main-grid">
+
+    <!-- Input Panel -->
+    <div class="input-panel card">
+      <h2>Enter Your Daily Metrics</h2>
+      <input type="date" id="date" value="">
+      <input type="number" id="height" placeholder="Height (m)" step="0.01">
+      <input type="number" id="weight" placeholder="Weight (kg)">
+      <select id="workoutType">
+        <option value="running">Running</option>
+        <option value="cycling">Cycling</option>
+        <option value="pushups">Push Ups</option>
+        <option value="squats">Squats</option>
+        <option value="yoga">Yoga</option>
+      </select>
+      <input type="number" id="duration" placeholder="Workout Duration (minutes)">
+      <input type="number" id="sleep" placeholder="Sleep Hours">
+      <input type="number" id="water" placeholder="Water Intake (ml)">
+      <button id="analyzeBtn">Analyze</button>
+    </div>
+
+    <!-- Dashboard Panel -->
+    <div class="right-panel">
+
+      <!-- Stats Cards -->
+      <div class="dashboard-cards">
+        <div class="card stat-card">
+          <h3>Calories Burned</h3>
+          <p id="caloriesBurned">0 kcal</p>
+        </div>
+        <div class="card stat-card">
+          <h3>BMI</h3>
+          <p id="bmi">0</p>
+        </div>
+        <div class="card stat-card">
+          <h3>Coach Suggestion</h3>
+          <p id="coachPlan">---</p>
+        </div>
+        <div class="card stat-card">
+          <h3>Sleep Hours</h3>
+          <p id="sleepStats">0</p>
+        </div>
+        <div class="card stat-card">
+          <h3>Water Intake</h3>
+          <p id="waterStats">0 ml</p>
+        </div>
+      </div>
+
+      <!-- Progress Bars -->
+      <div class="progress-grid">
+        <div class="progress-card">
+          <h3>Calories Goal</h3>
+          <canvas id="caloriesProgress"></canvas>
+        </div>
+        <div class="progress-card">
+          <h3>Sleep Goal</h3>
+          <canvas id="sleepProgress"></canvas>
+        </div>
+        <div class="progress-card">
+          <h3>Water Goal</h3>
+          <canvas id="waterProgress"></canvas>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="chart-grid">
+        <div class="card chart-card">
+          <h3>Calories Burned</h3>
+          <canvas id="caloriesChart"></canvas>
+        </div>
+        <div class="card chart-card">
+          <h3>Weight Trend</h3>
+          <canvas id="weightChart"></canvas>
+        </div>
+        <div class="card chart-card">
+          <h3>Workout Distribution</h3>
+          <canvas id="workoutPieChart"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
